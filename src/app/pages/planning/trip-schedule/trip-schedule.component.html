@@ -1,0 +1,131 @@
+<h2 mat-dialog-title matListItemTitle style="color: gray;">
+  {{ isEdit ? 'Edit' : 'Add' }} Trip Schedule
+  <button mat-icon-button mat-dialog-close aria-label="Close" style="float: right; margin-top: 5px;">
+    <mat-icon>close</mat-icon>
+  </button>
+</h2>
+
+<mat-dialog-content class="mat-typography">
+  <div class="overlay" *ngIf="showSpinner">
+    <div class="center">
+      <mat-spinner class="custom-spinner" diameter="200" strokeWidth="10" color="primary">
+      </mat-spinner>
+    </div>
+  </div>
+
+  <div class="row m-t-10">
+    <div class="col-12">
+      <mat-card class="cardWithShadow">
+        <mat-card-content>
+          <div class="card-body">
+
+            <form [formGroup]="form">
+
+              <div class="row">
+                <div class="col-lg-6">
+                  <mat-label class="f-w-600 m-b-8 d-block">Trip Name</mat-label>
+                  <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
+                    <input matInput  placeholder="Trip Name" formControlName="tripName" required />
+                  </mat-form-field>
+                </div>
+
+                <div class="col-lg-6">
+                  <mat-label class="f-w-600 m-b-8 d-block">Route</mat-label>
+                  <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
+                    <mat-select placeholder="--Select Route--" formControlName="routeId" (selectionChange)="onRouteChange()">
+                      <mat-option *ngFor="let r of routes" [value]="r.routeId">
+                        {{ r.routeName }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <div class="row m-t-10">
+
+                <div class="col-lg-6">
+                  <mat-label class="f-w-600 m-b-8 d-block">Start Date</mat-label>
+                  <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
+                    <input matInput [matDatepicker]="tripPickerStart" formControlName="tripStartDate" required />
+                    <mat-datepicker-toggle matIconSuffix [for]="tripPickerStart"></mat-datepicker-toggle>
+                    <mat-datepicker #tripPickerStart></mat-datepicker>
+                  </mat-form-field>
+
+                </div>
+
+                <div class="col-lg-6">
+                  <mat-label class="f-w-600 m-b-8 d-block">End Date</mat-label>
+                  <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
+                    <input matInput [matDatepicker]="tripPickerEnd" formControlName="tripEndDate" required />
+                    <mat-datepicker-toggle matIconSuffix [for]="tripPickerEnd"></mat-datepicker-toggle>
+                    <mat-datepicker #tripPickerEnd></mat-datepicker>
+                  </mat-form-field>
+
+                </div>
+              </div>
+
+              <div class="row m-t-10">
+                <div class="col-lg-4">
+                  <mat-label class="f-w-600 m-b-8 d-block">Planned Start Time</mat-label>
+                  <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
+                    <input matInput type="time" formControlName="plannedStartTime" (change)="onStartTimeChange()"
+                      required />
+                  </mat-form-field>
+                </div>
+
+                <div class="col-lg-8">
+                   <mat-label class="f-w-600 m-b-8 d-block">Week Days</mat-label>
+                  <div class="m-t-10">
+                    <mat-checkbox formControlName="mon">M</mat-checkbox>
+                    <mat-checkbox formControlName="tue">T</mat-checkbox>
+                    <mat-checkbox formControlName="wed">W</mat-checkbox>
+                    <mat-checkbox formControlName="thu">T</mat-checkbox>
+                    <mat-checkbox formControlName="fri">F</mat-checkbox>
+                    <mat-checkbox formControlName="sat">S</mat-checkbox>
+                    <mat-checkbox formControlName="sun">S</mat-checkbox>
+                  </div>
+
+                </div>
+
+              </div>
+
+            </form>
+
+            <mat-card class="m-t-20" *ngIf="routePreview.length > 0; else noPreview">
+              <mat-card-header>
+                <mat-card-title>Route Preview</mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="d-flex justify-content-between p-2 border-bottom" *ngFor="let s of routePreview">
+                  <span>{{ s.stopName }}</span>
+                  <strong>{{ s.time }}</strong>
+                </div>
+              </mat-card-content>
+            </mat-card>
+
+            <ng-template #noPreview>
+              <mat-card class="m-t-20 bg-light-subtle shadow-none">
+                <mat-card-content class="text-center p-y-24">
+                  <div class="d-flex flex-column align-items-center">
+                    <i-tabler name="map-off" class="text-muted m-b-8" style="width: 32px; height: 32px;"></i-tabler>
+                    <span class="f-s-14 text-muted">No route preview available. Please select a route and start
+                      time.</span>
+                  </div>
+                </mat-card-content>
+              </mat-card>
+            </ng-template>
+
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</mat-dialog-content>
+
+
+<mat-dialog-actions align="end">
+  <button (click)="dialogRef.close()" mat-button>Close</button>
+  <button [disabled]="form.invalid" (click)="save()" mat-flat-button color="primary">
+    {{ isEdit ? 'Update' : 'Save' }}
+  </button>
+</mat-dialog-actions>

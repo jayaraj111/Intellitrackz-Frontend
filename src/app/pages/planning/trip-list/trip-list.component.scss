@@ -1,0 +1,106 @@
+.status-pill {
+  padding: 4px 12px;
+  border-radius: 50px;
+  /* Makes it pill-shaped */
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+  text-align: center;
+}
+
+/* Color variations */
+.pill-scheduled {
+  background-color: #e0e7ff;
+  color: #4338ca;
+  /* Blue-ish */
+}
+
+.pill-notassigned {
+  background-color: #fff3cd;
+  color: #856404;
+  /* Blue-ish */
+}
+
+.pill-started {
+  background-color: #dcfce7;
+  color: #15803d;
+  /* Green-ish */
+}
+
+.pill-ended {
+
+  background-color: #9fa54e !important;
+  color: white !important;
+  border-radius: 20px !important;
+  height: 26px !important;
+  line-height: 26px !important;
+  padding: 0 12px !important;
+  font-size: 11px !important;
+  min-width: auto !important;
+}
+
+.pill-assigned {
+  background-color: #f3f4f6;
+  color: #374151;
+  /* Gray-ish */
+}
+
+/* Base Pill Styling */
+.badge-warning,
+.badge-success {
+  padding: 4px 12px;
+  border-radius: 50px;
+  /* Makes it pill-shaped */
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: inline-block;
+  text-align: center;
+  min-width: 100px;
+}
+
+/* Warning State (Not Assigned) */
+.badge-warning {
+  background-color: #fff3cd;
+  /* Soft Yellow */
+  color: #856404;
+  /* Dark Brown/Gold */
+  border: 1px solid #ffeeba;
+}
+
+/* Success State (Assigned) */
+.badge-success {
+  background-color: #c2cac4;
+  /* Soft Green */
+  color: #155724;
+  /* Dark Green */
+  border: 1px solid #c3e6cb;
+}
+
+/* The "!" Icon Circle */
+.custom-alert-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background-color: #856404;
+  /* Dark gold/brown */
+  color: white;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: bold;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* Ensure the pill is a flex container for alignment */
+.badge-warning {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 50px;
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+  font-size: 0.85rem;
+}

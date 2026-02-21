@@ -1,0 +1,109 @@
+<h2 mat-dialog-title matListItemTitle style="color: gray;">
+    {{ isEdit ? 'Edit' : 'Add' }} Trip
+    <button mat-icon-button mat-dialog-close aria-label="Close" style="float: right; margin-top: 5px;">
+        <mat-icon>close</mat-icon>
+    </button>
+</h2>
+
+<mat-dialog-content class="mat-typography">
+    <div class="overlay" *ngIf="showSpinner">
+        <div class="center">
+            <mat-spinner class="custom-spinner" diameter="200" strokeWidth="10" color="primary">
+            </mat-spinner>
+        </div>
+    </div>
+
+    <div class="row m-t-10">
+        <div class="col-12">
+            <mat-card class="cardWithShadow">
+                <mat-card-content>
+                    <div class="card-body">
+                        <form [formGroup]="form">
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <mat-label class="f-w-600 m-b-8 d-block">Trip Date</mat-label>
+                                    <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
+                                        <input matInput [matDatepicker]="tripPicker" formControlName="tripDate" required />
+                                        <mat-datepicker-toggle matIconSuffix [for]="tripPicker"></mat-datepicker-toggle>
+                                        <mat-datepicker #tripPicker></mat-datepicker>
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <mat-label class="f-w-600 m-b-8 d-block">Session</mat-label>
+                                    <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
+                                        <mat-select placeholder="--Select Session--" formControlName="sessionName">
+                                            <mat-option value="Morning">Morning</mat-option>
+                                            <mat-option value="Evening">Evening</mat-option>
+                                            <mat-option value="Pickup">Pickup</mat-option>
+                                            <mat-option value="Drop">Drop</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                            <div class="row m-t-10">
+                                <div class="col-lg-4">
+                                    <mat-label class="f-w-600 m-b-8 d-block">Route</mat-label>
+                                    <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
+                                        <mat-select placeholder="--Select Route--" formControlName="routeId">
+                                            <mat-option *ngFor="let r of routes" [value]="r.routeId">
+                                                {{ r.routeName }}
+                                            </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-lg-4">
+                                    <mat-label class="f-w-600 m-b-8 d-block">Vehicle</mat-label>
+                                    <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
+                                        <mat-select placeholder="--Select Vehicle--" formControlName="vehicleId">
+                                            <mat-option *ngFor="let v of vehicles" [value]="v.vehicleId">
+                                                {{ v.registrationNumber }}
+                                            </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-lg-4">
+                                    <mat-label class="f-w-600 m-b-8 d-block">Driver</mat-label>
+                                    <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
+                                        <mat-select placeholder="--Select Driver--" formControlName="driverId">
+                                            <mat-option *ngFor="let d of drivers" [value]="d.userId">
+                                                {{ d.fullName }}
+                                            </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                            <div class="row m-t-10">
+                                <div class="col-lg-6">
+                                    <mat-label class="f-w-600 m-b-8 d-block">Planned Start Time</mat-label>
+                                    <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
+                                        <input matInput type="time" formControlName="plannedStartTime">
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <mat-label class="f-w-600 m-b-8 d-block">Planned End Time</mat-label>
+                                    <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
+                                        <input matInput type="time" formControlName="plannedEndTime">
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button (click)="dialogRef.close()" mat-button>Close</button>
+    <button [disabled]="form.invalid" (click)="save()" mat-flat-button color="primary">
+        {{ isEdit ? 'Update' : 'Save' }}
+    </button>
+</mat-dialog-actions>
+

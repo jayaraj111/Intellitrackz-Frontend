@@ -1,0 +1,208 @@
+<h2 mat-dialog-title matListItemTitle style="color: gray;">{{ isEditMode ? 'Edit' : 'Add'}} Route Stop
+  <button mat-icon-button mat-dialog-close aria-label="Close" style="float: right;margin-top: 5px;">
+    <mat-icon>close</mat-icon>
+  </button>
+</h2>
+
+<mat-dialog-content class="mat-typography">
+  <div class="overlay" *ngIf="showSpinner">
+    <div class="center">
+      <mat-spinner class="custom-spinner" diameter="100" strokeWidth="8" color="primary"></mat-spinner>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+
+      <mat-card class="cardWithShadow m-t-6">
+        <mat-card-content>
+          <div class="row m-t-20">
+            <div class="col-lg-7 col-md-12">
+              <mat-label class="f-w-600 m-b-8 d-block">Route</mat-label>
+              <mat-form-field appearance="outline" class="w-100 theme-select">
+                <input matInput placeholder="Search and select route" [matAutocomplete]="autoRoute"
+                  [value]="getRouteNameById(routeStopForm.get('routeId')?.value!)" (input)="onRouteSearch($event)" />
+                <mat-autocomplete #autoRoute="matAutocomplete" (optionSelected)="onRouteSelected($event.option.value)">
+                  <mat-option *ngFor="let r of filteredRoutes" [value]="r.routeId">
+                    {{ r.routeName }}
+                  </mat-option>
+                </mat-autocomplete>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="table-responsive m-t-20">
+            <table mat-table [dataSource]="dataSource" class="mat-elevation-z0 w-100">
+
+              <ng-container matColumnDef="order">
+                <th mat-header-cell *matHeaderCellDef class="f-s-12 f-w-600"> Order </th>
+                <td mat-cell *matCellDef="let row; let i = index" class="f-s-12">
+                  {{getGlobalIndex(i) }}
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="stopName">
+                <th mat-header-cell *matHeaderCellDef class="f-s-12 f-w-600"> Stop </th>
+                <td mat-cell *matCellDef="let row">
+                  <div *ngIf="row.get('isEdit')?.value" class="m-y-10">
+                    <mat-form-field appearance="outline" class="theme-select w-100">
+                      <mat-select [formControl]="row.get('stopId')" class="f-s-12" placeholder="Select a stop">
+                        <mat-option *ngFor="let s of stopsMaster" [value]="s.stopId">
+                          {{ s.stopName }}
+                        </mat-option>
+                      </mat-select>
+                      <mat-error *ngIf="row.get('stopId').hasError('required')">Stop is required</mat-error>
+                    </mat-form-field>
+                  </div>
+
+                  <span *ngIf="!row.get('isEdit')?.value" class="f-s-12">
+                    {{ getStopName(row.get('stopId').value) }}
+                  </span>
+                </td>
+              </ng-container>
+
+              <!-- <ng-container matColumnDef="gap">
+                <th mat-header-cell *matHeaderCellDef class="f-s-12 f-w-600">
+                  Gap (min)
+                </th>
+
+                <td mat-cell *matCellDef="let row; let i = index" class="f-s-12">
+
+                  <span *ngIf="i === 0">00</span>
+
+                  <mat-form-field *ngIf="i > 0 && row.get('isEdit')?.value" appearance="outline" class="w-100 theme-select">
+                    <input matInput type="number" [formControl]="row.get('gapMinutes')"
+                      (input)="calculateArrivalTimes()">
+                  </mat-form-field>
+
+                  <span *ngIf="i > 0 && !row.get('isEdit')?.value">
+                    {{ row.get('gapMinutes')?.value }}
+                  </span>
+
+                </td>
+              </ng-container> -->
+
+              <!-- <ng-container matColumnDef="gap">
+                <th mat-header-cell *matHeaderCellDef class="f-s-12 f-w-600">
+                  Gap (min)
+                </th>
+
+                <td mat-cell *matCellDef="let row; let i = index" class="f-s-12">
+
+                  <span *ngIf="i === 0">00</span>
+
+                  <div *ngIf="i > 0" class="d-flex align-items-center gap-buttons">
+
+                    <button mat-stroked-button mat-mini-button
+                      style="background-color: #808080 !important;color: white !important; border: none !important;"
+                      (click)="changeGap(row,-5)">- 5</button>
+
+                    <button mat-stroked-button mat-mini-button
+                      style="background-color: #808080 !important;color: white !important; border: none !important;"
+                      (click)="changeGap(row,-1)">- 1</button>
+
+                    <span class="m-x-8 f-w-600">
+                      {{ row.get('gapMinutes')?.value }}
+                    </span>
+
+                    <button mat-stroked-button
+                      style="background-color: #000080 !important;color: white !important; border: none !important;"
+                      mat-mini-button (click)="changeGap(row,1)">+ 1</button>
+
+                    <button mat-stroked-button
+                      style="background-color: #000080 !important;color: white !important; border: none !important;"
+                      mat-mini-button (click)="changeGap(row,5)">+ 5</button>
+
+                  </div>
+
+                </td>
+              </ng-container> -->
+
+              <ng-container matColumnDef="gap">
+                <th mat-header-cell *matHeaderCellDef class="f-s-12 f-w-600">Gap (min)</th>
+
+                <td mat-cell *matCellDef="let row; let i = index">
+
+                  <!-- <span  class="m-x-8 f-w-600 f-s-12" *ngIf="i === 0">00</span> -->
+
+                  <span  class="m-x-8 f-w-600 f-s-12" *ngIf="isFirstStop(i)">00</span>
+
+                  <div  *ngIf="!isFirstStop(i) && !row.get('isEdit')?.value" class="d-flex align-items-center gap-buttons">
+
+                    <button mat-stroked-button mat-mini-button style="background-color: #808080 !important;color: white !important; border: none !important;"
+                     (click)="changeGap(row,-5)">-5</button>
+
+                    <button mat-stroked-button mat-mini-button style="background-color: #808080 !important;color: white !important; border: none !important;"
+                     (click)="changeGap(row,-1)">-1</button>
+
+                    <span class="m-x-8 f-w-600 f-s-12">
+                      {{ row.get('gapMinutes')?.value }} min
+                    </span>
+
+                    <button mat-stroked-button mat-mini-button style="background-color: #000080 !important;color: white !important; border: none !important;"
+                     (click)="changeGap(row,1)">+1</button>
+
+                    <button mat-stroked-button mat-mini-button style="background-color: #000080 !important;color: white !important; border: none !important;"
+                     (click)="changeGap(row,5)">+5</button>
+
+                  </div>
+
+                </td>
+              </ng-container>
+
+
+
+              <ng-container matColumnDef="arrival">
+                <th mat-header-cell *matHeaderCellDef class="f-s-12 f-w-600">
+                  Arrival
+                </th>
+
+                <td mat-cell *matCellDef="let row" class="f-s-12">
+                  {{ row.get('arrivalTime')?.value }}
+                </td>
+              </ng-container>
+
+
+
+              <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef class="text-center f-s-12 f-w-600">Actions</th>
+                <td mat-cell *matCellDef="let row; let i = index" class="text-center">
+
+                  <button mat-stroked-button color="primary" *ngIf="row.get('isEdit')?.value"
+                    (click)="doneEditing(row)">
+                    Done
+                  </button>
+
+                  <div *ngIf="!row.get('isEdit')?.value" class="btn-group">
+                    <div class="btn-edit">
+                      <button mat-stroked-button color="primary" (click)="editRow(row)">
+                        <mat-icon style="margin-left: 2px;">edit</mat-icon>
+                      </button>
+                      <button style="margin-left: 10px;" mat-stroked-button color="warn" class="button-remove" [disabled]="isFirstStop(i)"
+                        (click)="removeRow(i)">
+                        <mat-icon style="margin-left: 2px;">delete</mat-icon>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+            </table>
+
+            <mat-paginator [pageSize]="5" showFirstLastButtons class="m-t-10"></mat-paginator>
+          </div>
+
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="closeDialog()">Cancel</button>
+  <button mat-flat-button color="primary" [disabled]="!hasValidStops() || showSpinner" (click)="onSubmit()">
+    {{ isEditMode ? 'Update' : 'Save '}}
+  </button>
+</mat-dialog-actions>

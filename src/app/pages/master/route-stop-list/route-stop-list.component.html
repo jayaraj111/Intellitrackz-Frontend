@@ -1,0 +1,77 @@
+<mat-card class="cardWithShadow m-t-6">
+  <mat-card-content>
+    <mat-card-title class="m-10">Stop</mat-card-title>
+    <div class="overlay" *ngIf="showSpinner">
+      <div class="center">
+        <mat-spinner class="custom-spinner" diameter="200" strokeWidth="10" *ngIf="showSpinner" color="primary">
+        </mat-spinner>
+      </div>
+    </div>
+    <div class=" m-t-8 mb-2" style=" display: flex;justify-content: flex-end;">
+      <div class="input-group">
+        <input type="text" class="form-control" placeholder="Search..." (keyup)="applyFilter($event)" />
+      </div>
+    </div>
+    <div class="table-responsive ">
+      <table id="myTable" mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+        <ng-container matColumnDef="stopName">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="f-s-12 f-w-600"> Stop Name </th>
+          <td mat-cell *matCellDef="let element">
+            <p class="f-s-12  ">{{ element.stopName }}</p>
+          </td>
+        </ng-container>
+       
+         <ng-container matColumnDef="latitude">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="f-s-12 f-w-600"> Latitude </th>
+          <td mat-cell *matCellDef="let element">
+            <p class="f-s-12  ">{{ element.latitude }}</p>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="longitude">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="f-s-12 f-w-600"> Longitude </th>
+          <td mat-cell *matCellDef="let element">
+            <p class="f-s-12  ">{{ element.longitude  }}</p>
+          </td>
+        </ng-container>
+      
+        <ng-container matColumnDef="active">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="f-s-12 f-w-600"> Active </th>
+          <td mat-cell *matCellDef="let element">
+            <p class="f-s-12  "><mat-icon color="primary" *ngIf="element.status === 'Y'">check</mat-icon>
+              <mat-icon color="primary" *ngIf="element.status === 'N'">close</mat-icon>
+            </p>
+          </td>
+        </ng-container>
+       
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef class="f-s-12 f-w-600">
+            <button matTooltip="Add New RouteStop" style="width: 150px;" class="theme-select " mat-stroked-button
+              color="primary" (click)="openAddNewRouteStop()">
+              + New Stop
+            </button>
+          </th>
+          <td mat-cell *matCellDef="let element" class="align-middle">
+            <div class="btn-edit">
+              <button mat-stroked-button color="primary" (click)="EditRouteStop(element.stopId)">
+                <mat-icon style="margin-left: 2px;">edit</mat-icon>
+              </button>
+              <button style="margin-left: 10px;" mat-stroked-button color="warn" class="button-remove"
+                (click)="deleteRouteStop(element.stopId)">
+                <mat-icon style="margin-left: 2px;">delete</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+        <ng-container>
+
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+
+      <mat-paginator [pageSizeOptions]="[5, 10, 15]" showFirstLastButtons aria-label="Select page of periodic elements">
+      </mat-paginator>
+    </div>
+  </mat-card-content>
+</mat-card>

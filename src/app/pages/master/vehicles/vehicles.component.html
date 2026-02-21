@@ -1,0 +1,104 @@
+<h2 mat-dialog-title matListItemTitle style="color: gray;">{{ isEditMode ? 'Edit' : 'Add'}} Vehicle
+    <button mat-icon-button mat-dialog-close aria-label="Close" style="float: right;margin-top: 5px;">
+        <mat-icon>close</mat-icon>
+    </button>
+</h2>
+<mat-dialog-content class="mat-typography ">
+    <div class="overlay" *ngIf="showSpinner">
+        <div class="center">
+            <mat-spinner class="custom-spinner" diameter="200" strokeWidth="10" *ngIf="showSpinner" color="primary">
+            </mat-spinner>
+        </div>
+    </div>
+  
+    <div class="row m-t-10">
+        <div class="col-12">
+            <mat-card class="cardWithShadow">
+                <mat-card-content>
+                    <div class="card-body">
+                        <form [formGroup]="vehicleForm">
+                            <div class="row">
+
+                                <div class="col-lg-2" *ngIf="vehicleForm.value.vehiclePhotoUrl">
+                                    <img class="vehicle-avatar" [src]="vehicleForm.value.vehiclePhotoUrl || '/assets/images/vehicle/vehicle-placeholder.jpg'"
+                                      (error)="onImageError($event)">
+                                </div>
+
+                                <div class="col-lg-6">
+                                     <div class="checkbox-field m-t-24">
+                                    <mat-label>Vehicle Photo</mat-label>
+                                    <input type="file" (change)="onVehiclePhotoSelected($event)">
+                                    </div>
+                                </div>
+
+                                 <div class="col-lg-4">
+                                    <div class="checkbox-field m-t-24">
+                                        <mat-checkbox formControlName="isActive"><span matListItemTitle
+                                                style="color: grey;" class="f-s-14 d-block m-b-4  m-t-10 ">
+                                                Active</span></mat-checkbox>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="row m-t-20">
+
+                                <div class="col-lg-4">
+                                    <mat-label class="f-w-600 m-b-8 d-block">Registration No.</mat-label>
+                                    <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
+                                        <input matInput placeholder="Registration No."
+                                            formControlName="registrationNumber" required />
+                                    </mat-form-field>
+
+                                </div>
+
+                                <div class="col-lg-4">
+                                    <mat-label class="f-w-600 m-b-8 d-block">Model</mat-label>
+                                    <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
+                                        <input matInput placeholder="Model" formControlName="model" required />
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-lg-4">
+                                    <mat-label class="f-w-600 m-b-8 d-block">Imei Id</mat-label>
+                                    <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
+                                        <input matInput placeholder="Imei Id" formControlName="imeiId" required />
+                                    </mat-form-field>
+                                </div>
+
+
+
+
+
+
+
+                            </div>
+                            <div class="row m-t-10">
+                                <div class="col-lg-12">
+                                    <mat-label class="f-s-14 f-w-600 m-b-8 d-block">Remarks</mat-label>
+                                    <mat-form-field appearance="outline" class="w-100" color="primary">
+                                        <textarea matInput formControlName="remarks" placeholder="Remarks"
+                                            rows="2"></textarea>
+                                    </mat-form-field>
+
+                                </div>
+                            </div>
+
+
+                        </form>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+
+   
+
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button (click)="closeDialog()" mat-button [mat-dialog-close]="true" cdkFocusInitial>Close</button>
+    <button [disabled]="vehicleForm.invalid" (click)="onSubmit()" mat-flat-button color="primary">{{ isEditMode ?
+        'Update' : 'Save'}}</button>
+</mat-dialog-actions>

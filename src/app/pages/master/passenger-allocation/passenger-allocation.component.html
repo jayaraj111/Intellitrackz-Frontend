@@ -1,0 +1,115 @@
+<h2 mat-dialog-title style="color: gray;">
+    {{ isEditMode ? 'Edit' : 'Add'}} Passenger Allocation
+    <button mat-icon-button (click)="closeDialog()" style="float: right;">
+        <mat-icon>close</mat-icon>
+    </button>
+</h2>
+
+<mat-dialog-content>
+    <div class="overlay" *ngIf="showSpinner">
+        <div class="center">
+            <mat-spinner diameter="100" color="primary"></mat-spinner>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <mat-card class="cardWithShadow m-t-6">
+                <mat-card-content>
+                    <div class="row m-t-10">
+                        <div class="col-lg-7 col-md-12">
+                            <mat-label class="f-w-600 m-b-8 d-block">Route</mat-label>
+                            <mat-form-field appearance="outline" class="w-100 theme-select">
+                                <input matInput placeholder="Search and select route" [matAutocomplete]="autoRoute"
+                                    [value]="getRouteNameById(passengerRouteStopForm.get('routeId')?.value!)"
+                                    (input)="onRouteSearch($event)" />
+
+                                <mat-autocomplete #autoRoute="matAutocomplete"
+                                    (optionSelected)="onRouteSelected($event.option.value)">
+                                    <mat-option *ngFor="let r of filteredRoutes" [value]="r.routeId">
+                                        {{ r.routeName }}
+                                    </mat-option>
+                                </mat-autocomplete>
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive m-t-20">
+                        <table mat-table [dataSource]="dataSource" class="mat-elevation-z0 w-100">
+
+                            <ng-container matColumnDef="order">
+                                <th mat-header-cell *matHeaderCellDef class="f-s-12 f-w-600"> Sl.No </th>
+                                <td mat-cell *matCellDef="let row; let i = index" class="f-s-12"> {{ i + 1 }} </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="passenger">
+                                <th mat-header-cell *matHeaderCellDef class="f-s-12 f-w-600"> Passenger </th>
+                                <td mat-cell *matCellDef="let row" class="f-s-12">
+                                    <div *ngIf="row.get('isEdit')?.value" class="m-y-10">
+                                        <mat-form-field appearance="outline" class="w-100 theme-select">
+                                            <mat-select [formControl]="row.get('passengerId')"
+                                                placeholder="Select Passenger">
+                                                <mat-option *ngFor="let p of passengers" [value]="p.userId">
+                                                    {{ p.fullName }}
+                                                </mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                    <span *ngIf="!row.get('isEdit')?.value" class="f-s-12">
+                                        {{ getPassengerName(row.get('passengerId').value) }}
+                                    </span>
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="stopName">
+                                <th mat-header-cell *matHeaderCellDef class="f-s-12 f-w-600"> Stop </th>
+                                <td mat-cell *matCellDef="let row" class="f-s-12">
+                                    <div *ngIf="row.get('isEdit')?.value" class="m-y-10">
+                                        <mat-form-field appearance="outline" class="w-100 theme-select">
+                                            <mat-select [formControl]="row.get('stopId')" placeholder="Select a stop">
+                                                <mat-option *ngFor="let s of mappedstops" [value]="s.stopId">
+                                                    {{ s.stopName }}
+                                                </mat-option>
+                                            </mat-select>
+                                        </mat-form-field>
+                                    </div>
+                                    <span *ngIf="!row.get('isEdit')?.value" class="f-s-12">
+                                        {{ getStopName(row.get('stopId').value) }}
+                                    </span>
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="actions">
+                                <th mat-header-cell *matHeaderCellDef class="text-center f-s-12 f-w-600">Actions</th>
+                                <td mat-cell *matCellDef="let row; let i = index" class="text-center f-s-12">
+                                    <button mat-stroked-button color="primary" *ngIf="row.get('isEdit')?.value"
+                                        (click)="doneEditing(row)">
+                                        Done
+                                    </button>
+                                    <div *ngIf="!row.get('isEdit')?.value">
+                                        <button mat-icon-button color="primary"
+                                            (click)="editRow(row)"><mat-icon>edit</mat-icon></button>
+                                        <button mat-icon-button color="warn"
+                                            (click)="removeRow(i)"><mat-icon>delete</mat-icon></button>
+                                    </div>
+                                </td>
+                            </ng-container>
+
+                            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+                        </table>
+                        <mat-paginator [pageSize]="5"></mat-paginator>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button (click)="closeDialog()">Cancel</button>
+    <button mat-flat-button color="primary" [disabled]="passengerRouteStopForm.get('routeId')?.invalid"
+        (click)="onSubmit()">
+        {{ isEditMode ? 'Update' : 'Save' }}
+    </button>
+</mat-dialog-actions>

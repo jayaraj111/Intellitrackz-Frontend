@@ -1,0 +1,39 @@
+
+
+<div class="blank-layout-container justify-content-center align-items-center bg-light">
+  <div class="position-relative row w-100 h-100 bg-gredient justify-content-center">
+    <div class="col-lg-4 d-flex align-items-center">
+      <mat-card class="cardWithShadow boxed-auth">
+        <mat-card-content class="p-32">
+          <div class="text-center">
+            <a>
+              <img src="https://modernize-angular-free.netlify.app/assets/images/logos/dark-logo.svg" class="align-middle m-2" alt="logo" />
+            </a>
+          </div>
+          <div class="overlay" *ngIf="showSpinner">
+            <div class="center">
+              <mat-spinner class="custom-spinner" diameter="200" strokeWidth="10" *ngIf="showSpinner" color="primary">
+              </mat-spinner>
+            </div>
+          </div>
+          <form class="m-t-30" (ngSubmit)="submit()" [formGroup]="form">
+            <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">Username</mat-label>
+            <mat-form-field appearance="outline" class="w-100 " color="primary">
+              <input matInput [formControl]="form.controls.username" class="f-w-600" required />
+            </mat-form-field>
+            <mat-label class="mat-subtitle-2 f-s-14 f-w-600 m-b-12 d-block">Password</mat-label>
+            <mat-form-field appearance="outline" class="w-100" color="primary">
+              <input matInput [type]="hidePassword ? 'password' : 'text'" [formControl]="form.controls.password" type="password" />
+              <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+                <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+              </button>
+            </mat-form-field>
+            <button  [routerLink]="['/']"  mat-flat-button color="primary" class="w-100 p-24 m-t-15">
+              Login
+            </button >
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
