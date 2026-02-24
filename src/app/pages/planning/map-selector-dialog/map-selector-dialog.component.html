@@ -1,0 +1,25 @@
+<h2 mat-dialog-title matListItemTitle style="color: gray;">
+    Select Stop Location
+    <button mat-icon-button mat-dialog-close aria-label="Close" style="float: right; margin-top: 5px;">
+        <mat-icon>close</mat-icon>
+    </button>
+</h2>
+
+<mat-dialog-content class="mat-typography">
+  <div id="map" style="height:500px;width:100%"></div>
+
+  <div class="m-t-10">
+    <b>Selected Location:</b><br>
+    {{stopName}} <br>
+    Lat: {{selectedLat}} |
+    Lng: {{selectedLng}}
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancel</button>
+  <button mat-raised-button color="primary"
+          (click)="confirmLocation()">
+    Confirm
+  </button>
+</mat-dialog-actions>

@@ -9,6 +9,7 @@ import { RouteStopService } from 'src/app/services/master/route-stop.service';
 import { Router } from '@angular/router';
 import { CompanyService } from 'src/app/services/master/company.service';
 import { RouteService } from 'src/app/services/master/route.service';
+import { MapSelectorDialogComponent } from '../../planning/map-selector-dialog/map-selector-dialog.component';
 
 
 
@@ -24,6 +25,7 @@ import { RouteService } from 'src/app/services/master/route.service';
 export class RouteStopComponent implements OnInit {
   readonly dialog = inject(MatDialog);
   routeStopForm!: FormGroup;
+  form!: FormGroup;
   isEditMode = false;
   routeStopId: number | null = null;
   showSpinner = false;
@@ -94,6 +96,21 @@ export class RouteStopComponent implements OnInit {
     });
   }
 
+ openMapSelector() {
+  const dialogRef = this.dialog.open(MapSelectorDialogComponent, {
+    width: '900px'
+  });
+
+  dialogRef.afterClosed().subscribe(result => {
+    if (result) {
+      this.routeStopForm.patchValue({
+        stopName: result.stopName,
+        latitude: result.latitude,
+        longitude: result.longitude
+      });
+    }
+  });
+}
 
   onSubmit(): void {
     if (this.routeStopForm.invalid) return;

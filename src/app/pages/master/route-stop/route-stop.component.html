@@ -17,11 +17,23 @@
                     <div class="card-body">
                         <form [formGroup]="routeStopForm">
                             <div class="row">
-                                <div class="col-lg-6">
+                                <div class="col-lg-5">
                                     <mat-label class="f-w-600 m-b-8 d-block">Stop Name</mat-label>
                                     <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
                                         <input matInput placeholder="Stop Name" formControlName="stopName" required />
                                     </mat-form-field>
+                                </div>
+
+                                <div class="col-lg-4">
+                                    <div class="checkbox-field m-t-24">
+                                        <button type="button" matTooltip="Select Stop from Map" mat-stroked-button color="warn"
+                                            (click)="openMapSelector()" style="width: 250px;margin-top: 3px;" class="theme-select ">
+                                            <mat-icon>map</mat-icon>
+                                            Select From Map
+                                        </button>
+                                    </div>
+
+
                                 </div>
 
                                 <div class="col-lg-2">

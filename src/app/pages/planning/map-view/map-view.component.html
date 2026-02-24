@@ -1,0 +1,28 @@
+<h2 mat-dialog-title matListItemTitle style="color: gray;">
+    Trip Route
+    <button mat-icon-button mat-dialog-close aria-label="Close" style="float: right; margin-top: 5px;">
+        <mat-icon>close</mat-icon>
+    </button>
+</h2>
+
+
+<mat-dialog-content class="mat-typography">
+    <div class="overlay" *ngIf="showSpinner" 
+         style="position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(255,255,255,0.7); z-index: 1000; display: flex; align-items: center; justify-content: center;">
+        <mat-spinner diameter="100" strokeWidth="6" color="primary"></mat-spinner>
+    </div>
+
+    <div class="row m-t-10">
+        <div class="col-12">
+            <mat-card class="cardWithShadow">
+                <mat-card-content>
+                    <div id="map" style="height:500px; width: 100%;"></div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Close</button>
+</mat-dialog-actions>

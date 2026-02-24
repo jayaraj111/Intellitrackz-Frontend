@@ -5,7 +5,11 @@ import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { AuthenticationService } from './authentication.service';
 
-
+export interface TripPathPoint {
+  latitude: number;
+  longitude: number;
+  loggedAt: string;
+}
 
 @Injectable({ providedIn: 'root' })
 export class TripService {
@@ -40,8 +44,13 @@ export class TripService {
   generateFromSchedule(data: any): Observable<any> {
     return this.http.post(`${this.api}/generate-from-schedule`, null, {
       params: data,
-      headers: this.auth.getAuthHeaders() // Don't forget your auth headers here too!
+      headers: this.auth.getAuthHeaders()
     });
+  }
+
+  getTripPath(tripId: number) {
+    return this.http.get<TripPathPoint[]>(
+       `${this.api}/${tripId}/route-path`, { headers: this.auth.getAuthHeaders() });
   }
 
 }

@@ -12,18 +12,21 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { FormsModule } from '@angular/forms';
 import Swal from 'sweetalert2';
 import { TripScheduleComponent } from '../trip-schedule/trip-schedule.component';
+import * as L from 'leaflet';
+import { LatLngTuple } from 'leaflet';
+import { MapViewComponent } from '../map-view/map-view.component';
 
 @Component({
   selector: 'app-trip-list',
   standalone: true,
   imports: [
-    MaterialModule, 
-    TablerIconsModule, 
-    MatTableModule, 
-    MatPaginatorModule, 
-    MatSortModule, 
-    MatDialogModule, 
-    MatSnackBarModule, 
+    MaterialModule,
+    TablerIconsModule,
+    MatTableModule,
+    MatPaginatorModule,
+    MatSortModule,
+    MatDialogModule,
+    MatSnackBarModule,
     CommonModule,
     FormsModule
   ],
@@ -34,7 +37,7 @@ export class TripListComponent implements OnInit, AfterViewInit {
   showSpinner: boolean = false;
   searchText: string = '';
   dataSource = new MatTableDataSource<any>();
-  displayedColumns: string[] = ['date', 'session', 'route','vehicle', 'driver', 'status', 'actions'];
+  displayedColumns: string[] = ['date', 'session', 'route', 'vehicle', 'driver', 'status', 'actions'];
 
   private readonly dialog = inject(MatDialog);
   private readonly snackbar = inject(MatSnackBar);
@@ -42,26 +45,78 @@ export class TripListComponent implements OnInit, AfterViewInit {
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
 
+  map!: L.Map;
+
   constructor(
     private tripService: TripService,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) { }
 
   ngOnInit() {
     this.loadTrips();
   }
 
   ngAfterViewInit() {
-    this.dataSource.paginator = this.paginator;
-    this.dataSource.sort = this.sort;
-  }
+
+  this.dataSource.paginator = this.paginator;
+  this.dataSource.sort = this.sort;
+
+  this.map = L.map('map').setView(
+    [10.5276, 76.2144], 13
+  );
+
+  L.tileLayer(
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
+  ).addTo(this.map);
+
+}
+
+//  openDialogForMapView(id?: number) {
+//     const dialogRef = this.dialog.open(MapViewComponent, {
+//       width: '900px',
+//       data: id ?? null
+//     });
+
+//     dialogRef.afterClosed().subscribe(result => {
+//       this.loadTrips();
+//     });
+//   }
+
+openDialogForMapView(id: number) {
+  this.dialog.open(MapViewComponent, {
+    width: '900px',
+    data: id 
+  });
+}
+
+
+
+  loadTripPath(id: number) {
+
+  this.tripService.getTripPath(id)
+    .subscribe((points) => {
+
+      const latlngs: L.LatLngTuple[] =
+        points.map(p => [
+          Number(p.latitude),
+          Number(p.longitude)
+        ]);
+
+      if (!latlngs.length) return;
+
+      const polyline =
+        L.polyline(latlngs, { weight: 5 })
+          .addTo(this.map);
+
+      this.map.fitBounds(polyline.getBounds());
+    });
+}
 
   loadTrips() {
     this.showSpinner = true;
     setTimeout(() => {
       this.tripService.getAll().subscribe({
         next: (res: any) => {
-          console.log(res);
           this.dataSource.data = res || [];
           this.showSpinner = false;
           this.cdr.detectChanges();
@@ -77,7 +132,7 @@ export class TripListComponent implements OnInit, AfterViewInit {
 
   search() {
     const filterValue = this.searchText.trim().toLowerCase();
-    
+
     if (!filterValue) {
       this.loadTrips();
     } else {

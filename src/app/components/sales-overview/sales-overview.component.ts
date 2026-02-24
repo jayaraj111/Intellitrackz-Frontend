@@ -54,9 +54,9 @@ export class AppSalesOverviewComponent {
   public salesOverviewChart!: Partial<salesOverviewChart> | any;
 
   months: month[] = [
-    { value: 'mar', viewValue: 'Sep 2024' },
-    { value: 'apr', viewValue: 'Oct 2024' },
-    { value: 'june', viewValue: 'Nov 2024' },
+    { value: 'mar', viewValue: 'Mar 2026' },
+    { value: 'apr', viewValue: 'Apr 2026' },
+    { value: 'may', viewValue: 'May 2026' },
   ];
 
 

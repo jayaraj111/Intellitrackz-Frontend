@@ -81,15 +81,19 @@
             </button>
           </th>
           <td mat-cell *matCellDef="let t" class="align-middle">
-            <div class="btn-edit" *ngIf="t.status === 'P'">
-              <button mat-stroked-button color="primary" (click)="openDialog(t.tripId)">
+             <button  mat-stroked-button color="accent" 
+                (click)="openDialogForMapView(t.tripId)" *ngIf="t.status === 'S' || t.status === 'C'">
+                <mat-icon style="margin-left: 2px;">map</mat-icon>
+              </button>
+              <button  mat-stroked-button color="primary" 
+              (click)="openDialog(t.tripId)" *ngIf="t.status === 'P'">
                 <mat-icon style="margin-left: 2px;">edit</mat-icon>
               </button>
               <button style="margin-left: 10px;" mat-stroked-button color="warn" class="button-remove"
-                (click)="deleteTrip(t.tripId)">
+                (click)="deleteTrip(t.tripId)" *ngIf="t.status === 'P'">
                 <mat-icon style="margin-left: 2px;">delete</mat-icon>
               </button>
-            </div>
+            
           </td>
         </ng-container>
 
@@ -102,3 +106,4 @@
     </div>
   </mat-card-content>
 </mat-card>
+
