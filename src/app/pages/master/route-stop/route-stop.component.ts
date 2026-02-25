@@ -96,30 +96,93 @@ export class RouteStopComponent implements OnInit {
     });
   }
 
- openMapSelector() {
-  const dialogRef = this.dialog.open(MapSelectorDialogComponent, {
-    width: '900px'
-  });
+  openMapSelector() {
 
-  dialogRef.afterClosed().subscribe(result => {
-    if (result) {
-      this.routeStopForm.patchValue({
-        stopName: result.stopName,
-        latitude: result.latitude,
-        longitude: result.longitude
+    const dialogRef =
+      this.dialog.open(MapSelectorDialogComponent, {
+        width: '900px',
+        data: {
+          latitude: this.routeStopForm.value.latitude,
+          longitude: this.routeStopForm.value.longitude
+        }
       });
-    }
-  });
-}
+
+    dialogRef.afterClosed()
+      .subscribe(result => {
+
+        if (!result) return;
+
+        this.routeStopForm.patchValue({
+          stopName: result.stopName,
+          latitude: result.latitude,
+          longitude: result.longitude
+        });
+      });
+  }
+
+  // onSubmit(): void {
+  //   if (this.routeStopForm.invalid) return;
+  //   this.showSpinner = true;
+  //   const toNull = (value: any) => (value === '' || value === undefined ? null : value);
+
+  //   const routeStopData = {
+  //     id: this.routeStopId,
+  //    // companyId: this.routeStopForm.value.companyId,
+  //     routeId: this.routeStopForm.value.routeId,
+  //     stopName: this.routeStopForm.value.stopName,
+  //     stopOrder: this.routeStopForm.value.stopOrder,
+  //     latitude: parseFloat(this.routeStopForm.value.latitude),
+  //     longitude: parseFloat(this.routeStopForm.value.longitude),
+  //     status: this.routeStopForm.value.isActive ? 'Y' : 'N'
+  //   };
+
+  //    this.routeStopServcie.checkStopExists(this.routeStopForm.value.stopName).subscribe(res => {
+
+  //     if (res.exists) {
+  //       console.log(res)
+  //       this.openSnackBar(
+  //         'This stop already exists',
+  //         'Close'
+  //       );
+
+  //       return;
+  //     }
+  //   });
+
+  //   const request$ = this.isEditMode
+  //     ? this.routeStopServcie.updateRouteStop(this.routeStopId!, routeStopData)
+  //     : this.routeStopServcie.createRouteStop(routeStopData);
+
+  //   request$.subscribe({
+  //     next: () => {
+  //       this.showSpinner = false;
+  //       this.cdr.detectChanges();
+  //       this.openSnackBar(
+  //         this.isEditMode ? 'Stop updated successfully' : 'Stop created successfully',
+  //         'Close'
+  //       );
+
+  //       this.closeDialog();
+  //     },
+
+  //     error: (err) => {
+  //       console.error('RouteStop save error:', err);
+
+  //       this.showSpinner = false;
+  //       this.cdr.detectChanges();
+  //       this.openSnackBar('Error saving routeStop', 'Close');
+  //     }
+  //   });
+  // }
 
   onSubmit(): void {
+
     if (this.routeStopForm.invalid) return;
+
     this.showSpinner = true;
-    const toNull = (value: any) => (value === '' || value === undefined ? null : value);
 
     const routeStopData = {
       id: this.routeStopId,
-     // companyId: this.routeStopForm.value.companyId,
       routeId: this.routeStopForm.value.routeId,
       stopName: this.routeStopForm.value.stopName,
       stopOrder: this.routeStopForm.value.stopOrder,
@@ -128,30 +191,61 @@ export class RouteStopComponent implements OnInit {
       status: this.routeStopForm.value.isActive ? 'Y' : 'N'
     };
 
-    const request$ = this.isEditMode
-      ? this.routeStopServcie.updateRouteStop(this.routeStopId!, routeStopData)
-      : this.routeStopServcie.createRouteStop(routeStopData);
+    // ⭐ FIRST CHECK DUPLICATE
+    this.routeStopServcie
+      .checkStopExists(routeStopData.stopName)
+      .subscribe(res => {
 
-    request$.subscribe({
-      next: () => {
-        this.showSpinner = false;
-        this.cdr.detectChanges();
-        this.openSnackBar(
-          this.isEditMode ? 'Stop updated successfully' : 'Stop created successfully',
-          'Close'
-        );
+        // 🚨 BLOCK ONLY WHEN CREATING
+        if (res.exists && !this.isEditMode) {
 
-        this.closeDialog();
-      },
+          this.showSpinner = false;
 
-      error: (err) => {
-        console.error('RouteStop save error:', err);
+          this.openSnackBar(
+            'This stop already exists',
+            'Close'
+          );
 
-        this.showSpinner = false;
-        this.cdr.detectChanges();
-        this.openSnackBar('Error saving routeStop', 'Close');
-      }
-    });
+          return;
+        }
+
+        // ✅ SAFE TO SAVE
+        const request$ = this.isEditMode
+          ? this.routeStopServcie.updateRouteStop(
+            this.routeStopId!,
+            routeStopData)
+          : this.routeStopServcie.createRouteStop(
+            routeStopData);
+
+        request$.subscribe({
+          next: () => {
+
+            this.showSpinner = false;
+            this.cdr.detectChanges();
+
+            this.openSnackBar(
+              this.isEditMode
+                ? 'Stop updated successfully'
+                : 'Stop created successfully',
+              'Close'
+            );
+
+            this.closeDialog();
+          },
+
+          error: err => {
+
+            this.showSpinner = false;
+            this.cdr.detectChanges();
+
+            this.openSnackBar(
+              'Error saving stop',
+              'Close'
+            );
+          }
+        });
+
+      });
   }
 
 

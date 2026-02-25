@@ -14,6 +14,7 @@ import { MomentDateAdapter, MAT_MOMENT_DATE_ADAPTER_OPTIONS } from '@angular/mat
 import * as _moment from 'moment';
 import 'moment/locale/en-gb';
 import { CompanyService } from 'src/app/services/master/company.service';
+import { MapSelectorDialogComponent } from '../../planning/map-selector-dialog/map-selector-dialog.component';
 
 export const MY_DATE_FORMATS = {
   parse: {
@@ -137,15 +138,61 @@ export class RoutesComponent implements OnInit {
   }
 
 
+  openStartLocationPicker() {
+
+    const dialogRef =
+      this.dialog.open(MapSelectorDialogComponent, {
+        width: '900px',
+        data: {
+          latitude: this.routeForm.value.startLocationLat,
+          longitude: this.routeForm.value.startLocationLng
+        }
+      });
+
+    dialogRef.afterClosed()
+      .subscribe(loc => {
+
+        if (!loc) return;
+
+        this.routeForm.patchValue({
+          startLocationLat: loc.latitude,
+          startLocationLng: loc.longitude
+        });
+      });
+  }
+
+  openEndLocationPicker() {
+
+    const dialogRef =
+      this.dialog.open(MapSelectorDialogComponent, {
+        width: '900px',
+        data: {
+          latitude: this.routeForm.value.endLocationLat,
+          longitude: this.routeForm.value.endLocationLng
+        }
+      });
+
+    dialogRef.afterClosed()
+      .subscribe(loc => {
+
+        if (!loc) return;
+
+        this.routeForm.patchValue({
+          endLocationLat: loc.latitude,
+          endLocationLng: loc.longitude
+        });
+      });
+  }
+
 
   onSubmit(): void {
     if (this.routeForm.invalid) return;
     this.showSpinner = true;
-   
+
     const routeData = {
       id: this.routeId,
       //companyId: this.routeForm.value.companyId,
-      routeName:this.routeForm.value.routeName,
+      routeName: this.routeForm.value.routeName,
       startLocationLat: parseFloat(this.routeForm.value.startLocationLat),
       startLocationLng: parseFloat(this.routeForm.value.startLocationLng),
       endLocationLat: parseFloat(this.routeForm.value.endLocationLat),

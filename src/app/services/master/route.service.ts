@@ -13,7 +13,7 @@ export class RouteService {
   private apiUrl = `${environment.apiUrl}`;
   token = '';
 
-  constructor(private http: HttpClient,private authService: AuthenticationService) { }
+  constructor(private http: HttpClient, private authService: AuthenticationService) { }
 
   getAllRoutes(): Observable<any[]> {
     return this.http.get<any[]>(`${this.apiUrl}/transportRoute`, { headers: this.authService.getAuthHeaders() });
@@ -38,6 +38,8 @@ export class RouteService {
   deleteRoute(id: number): Observable<any> {
     return this.http.delete(`${this.apiUrl}/transportRoute/${id}`, { headers: this.authService.getAuthHeaders() });
   }
+
+  
 
 }
 

@@ -20,56 +20,83 @@
                                 <div class="col-lg-6">
                                     <mat-label class="f-w-600 m-b-8 d-block">Route Name</mat-label>
                                     <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
-                                        <input matInput placeholder="Route Name"
-                                            formControlName="routeName" required />
+                                        <input matInput placeholder="Route Name" formControlName="routeName" required />
                                     </mat-form-field>
 
                                 </div>
 
-                                  <div class="col-lg-2">
+                                <div class="col-lg-2">
                                     <div class="checkbox-field m-t-24">
                                         <mat-checkbox formControlName="isActive"><span matListItemTitle
                                                 style="color: grey;" class="f-s-14 d-block m-b-4  m-t-10 ">
                                                 Active</span></mat-checkbox>
                                     </div>
                                 </div>
-                               
+
                             </div>
 
                             <div class="row m-t-10">
-                                <div class="col-lg-6">
+
+                                 <div class="col-lg-4 ">
+                                    <div class="checkbox-field m-t-24">
+                                        <button type="button" matTooltip="Select Start Point from Map" mat-stroked-button
+                                            color="warn" (click)="openStartLocationPicker()"
+                                            style="width: 250px;margin-top: 3px;" class="theme-select ">
+                                            <mat-icon>map</mat-icon>
+                                            Select Start Point
+                                        </button>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-lg-4">
                                     <mat-label class="f-w-600 m-b-8 d-block">Start Location Latitude</mat-label>
                                     <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
-                                        <input matInput placeholder="Start Location Latitude" formControlName="startLocationLat"  />
+                                        <input matInput placeholder="Latitude" formControlName="startLocationLat" />
                                     </mat-form-field>
                                 </div>
 
-                                <div class="col-lg-6">
+                                <div class="col-lg-4">
                                     <mat-label class="f-w-600 m-b-8 d-block">Start Location Longitude</mat-label>
                                     <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
-                                        <input matInput placeholder="Start Location Longitude" formControlName="startLocationLng"  />
+                                        <input matInput placeholder="Longitude" formControlName="startLocationLng" />
                                     </mat-form-field>
                                 </div>
 
                                
 
+
+
+
                             </div>
 
                             <div class="row m-t-10">
 
-                                   <div class="col-lg-6">
+                                 <div class="col-lg-4 ">
+                                    <div class="checkbox-field m-t-24">
+                                        <button type="button" matTooltip="Select End Point from Map" mat-stroked-button
+                                            color="warn" (click)="openEndLocationPicker()"
+                                            style="width: 250px;margin-top: 3px;" class="theme-select ">
+                                            <mat-icon>map</mat-icon>
+                                            Select End Point
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-4">
                                     <mat-label class="f-w-600 m-b-8 d-block">End Location Latitude</mat-label>
                                     <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
-                                        <input matInput placeholder="End Location Latitude" formControlName="endLocationLat"  />
+                                        <input matInput placeholder="Latitude" formControlName="endLocationLat" />
                                     </mat-form-field>
                                 </div>
 
-                               <div class="col-lg-6">
+                                <div class="col-lg-4">
                                     <mat-label class="f-w-600 m-b-8 d-block">End Location Longitude</mat-label>
                                     <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
-                                        <input matInput placeholder="End Location Longitude" formControlName="endLocationLng"  />
+                                        <input matInput placeholder="Longitude" formControlName="endLocationLng" />
                                     </mat-form-field>
                                 </div>
+                               
                             </div>
 
                             <div class="row m-t-10">

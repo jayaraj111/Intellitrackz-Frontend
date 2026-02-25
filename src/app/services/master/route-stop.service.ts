@@ -40,6 +40,9 @@ export class RouteStopService {
     return this.http.delete(`${this.apiUrl}/routeStop/${id}`, { headers: this.authService.getAuthHeaders() });
   }
 
+  checkStopExists(name: string) {
+    return this.http.get<any>(`${this.apiUrl}/routeStop/exists?name=${name}`, { headers: this.authService.getAuthHeaders() });
+  }
   
 
 }
