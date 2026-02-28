@@ -1,0 +1,121 @@
+<h2 mat-dialog-title matListItemTitle style="color: gray;">Edit Profile
+    <button mat-icon-button mat-dialog-close aria-label="Close" style="float: right;margin-top: 5px;">
+        <mat-icon>close</mat-icon>
+    </button>
+</h2>
+<mat-dialog-content class="mat-typography ">
+    <div class="overlay" *ngIf="showSpinner">
+        <div class="center">
+            <mat-spinner class="custom-spinner" diameter="200" strokeWidth="10" *ngIf="showSpinner" color="primary">
+            </mat-spinner>
+        </div>
+    </div>
+
+    <div class="row m-t-10">
+        <div class="col-12">
+            <mat-card class="cardWithShadow">
+                <mat-card-content>
+                    <div class="card-body">
+                        <form [formGroup]="profileForm">
+                            <div class="row">
+
+                                <div class="col-lg-2">
+                                    <img class="user-avatar"
+                                        [src]="profileForm.get('photoUrl')?.value || '/assets/images/profile/user-1.jpg'"
+                                        (error)="onImageError($event)"
+                                        style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover;">
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <div class="checkbox-field m-t-24">
+                                        <mat-label>Profile Photo</mat-label>
+                                        <input type="file" (change)="onFileSelected($event)" accept="image/*">
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-4">
+                                    <div class="checkbox-field ">
+                                        <mat-list-item lines="1" class="mat-body-1 m-t-20">
+                                            <span class="mat-body-1 f-s-12 f-w-500"><mat-icon
+                                                    class="d-flex align-items-center"><i-tabler
+                                                        name="building-skyscraper"
+                                                        class="icon-18 d-flex"></i-tabler></mat-icon></span>{{companyName}}
+                                        </mat-list-item>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+
+
+                            <div class="row m-t-20">
+
+                                <div class="col-lg-5">
+                                    <mat-label class="f-w-600 m-b-8 d-block">Name</mat-label>
+                                    <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
+                                        <input matInput placeholder="Full Name" formControlName="fullName" required />
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-lg-4">
+                                    <mat-label class="f-w-600 m-b-8 d-block">Date of Birth</mat-label>
+                                    <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
+                                        <input matInput [matDatepicker]="dobPicker" formControlName="dateOfBirth"
+                                            placeholder="DD/MM/YYYY">
+                                        <mat-datepicker-toggle matSuffix [for]="dobPicker"></mat-datepicker-toggle>
+                                        <mat-datepicker #dobPicker></mat-datepicker>
+                                    </mat-form-field>
+                                </div>
+
+
+
+
+
+
+
+                            </div>
+
+                            <div class="row m-t-10">
+
+
+
+
+
+                                <div class="col-lg-5">
+                                    <mat-label class="f-w-600 m-b-8 d-block">Phone No.</mat-label>
+                                    <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
+                                        <input matInput placeholder="Phone No." formControlName="phoneNumber"
+                                            required />
+                                    </mat-form-field>
+
+                                </div>
+                                <div class="col-lg-7">
+                                    <mat-label class="f-w-600 m-b-8 d-block">Email</mat-label>
+                                    <mat-form-field appearance="outline" class="w-100 theme-select" color="primary">
+                                        <input matInput placeholder="Email" formControlName="email" required />
+                                    </mat-form-field>
+
+                                </div>
+
+
+                            </div>
+
+
+
+                        </form>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+
+
+
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button (click)="closeDialog()" mat-button [mat-dialog-close]="true" cdkFocusInitial>Close</button>
+    <button [disabled]="profileForm.invalid" (click)="onSubmit()" mat-flat-button color="primary">Update</button>
+</mat-dialog-actions>

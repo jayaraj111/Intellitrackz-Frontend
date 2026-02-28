@@ -20,6 +20,7 @@ export class HeaderComponent {
   userDetails: any = null;
   username!: string | null;
   userType: string | null = null;
+  userData: any = null;
   readonly dialog = inject(MatDialog);
   @Input() showToggle = true;
   @Input() toggleChecked = false;
@@ -36,11 +37,21 @@ export class HeaderComponent {
       this.username = name ?? '';
     });
 
-    const user = this.authService.getuserDetails();
-    if (user) {
-      this.username = user.FullName;
-      this.userType = user.UserType;  
-      this.authService.usernameSubject.next(user.FullName);
+    this.loadFullProfile();
+  }
+
+   loadFullProfile() {
+    const session = this.authService.getuserDetails();
+    if (session && session.UserId) {
+      this.authService.getUserDetailsById(session.UserId).subscribe({
+        next: (fullUser) => {
+          this.userData = fullUser;
+          this.username = fullUser.fullName;
+          this.userType = fullUser.userType;
+          this.authService.usernameSubject.next(fullUser.fullName);
+        },
+        error: (err) => console.error('Could not load profile', err)
+      });
     }
   }
 

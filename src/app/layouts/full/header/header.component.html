@@ -42,7 +42,7 @@
   </button> -->
 
   <button mat-icon-button [matMenuTriggerFor]="profilemenu" aria-label="Notifications">
-    <img src="/assets/images/profile/user-1.jpg" class="rounded-circle object-cover" width="35" />
+    <img [src]="userData?.photoUrl || '/assets/images/profile/user-1.jpg'" class="rounded-circle object-cover" width="35" />
   </button>
 
 
@@ -78,24 +78,26 @@
   <mat-menu #profilemenu="matMenu" class="cardWithShadow">
     <div class="p-x-32 p-y-16">
       <div class="d-flex align-items-center p-b-24 b-b-1 m-t-16">
-        <img src="/assets/images/profile/user-1.jpg" width="95" class="rounded-circle">
+        <img [src]="userData?.photoUrl || '/assets/images/profile/user-1.jpg'" class="rounded-circle"
+          style="width: 85px; height: 85px; object-fit: cover;" alt="User Profile">
         <div class="m-l-16">
-          <span class="f-s-16 f-w-600 m-0 mat-subtitle-1">{{ username }}</span><span
-            class="f-s-12 d-block m-b-4">{{ userType }}</span>
+          <span class="f-s-16 f-w-600 m-0 mat-subtitle-1">{{ username }}</span><span class="f-s-12 d-block m-b-4">{{
+            userType }}</span>
         </div>
       </div>
     </div>
 
-    <button mat-menu-item  [routerLink]="['/extra/my-profile']" >
+    <button mat-menu-item [routerLink]="['/extra/my-profile']">
       <mat-icon class="d-flex align-items-center"><i-tabler name="user" class="icon-18 d-flex"></i-tabler></mat-icon>My
       Profile
     </button>
-     <!-- <button mat-menu-item  [routerLink]="['/extra/route-map']" >
+    <!-- <button mat-menu-item  [routerLink]="['/extra/route-map']" >
       <mat-icon class="d-flex align-items-center"><i-tabler name="user" class="icon-18 d-flex"></i-tabler></mat-icon>
       Route Map
     </button> -->
-    <button mat-menu-item (click)="openChangePassword($event)" >
-      <mat-icon class="d-flex align-items-center"><i-tabler name="list-check" class="icon-18 d-flex"></i-tabler></mat-icon>Change
+    <button mat-menu-item (click)="openChangePassword($event)">
+      <mat-icon class="d-flex align-items-center"><i-tabler name="list-check"
+          class="icon-18 d-flex"></i-tabler></mat-icon>Change
       Password
     </button>
 

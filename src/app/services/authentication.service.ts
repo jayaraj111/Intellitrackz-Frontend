@@ -61,34 +61,35 @@ export class AuthenticationService {
     return this.http.post(this.apiUrl + "/auth/Register", registerRequest);
   }
 
+  getUserDetailsById(id: number): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/user/user-details/${id}`, { headers: this.getAuthHeaders() });
+  }
+
   changePassword(payload: any) {
     return this.http.post(this.apiUrl + "/user/change-password", payload);
   }
 
-  // storeuserDetails(user: userDetails) {
-  //   localStorage.setItem('userDetails', JSON.stringify(user));
+  updateUserProfile(id: number, data: FormData): Observable<any> {
+    return this.http.put(`${this.apiUrl}/user/update-profile/${id}`, data);
+  }
 
-  //   const name = this.getUserNameFromToken(user.AuthToken);
-  //   this.usernameSubject.next(name);
-  // }
+  storeuserDetails(user: userDetails) {
+    const decoded: any = jwtDecode(user.AuthToken);
 
- storeuserDetails(user: userDetails) {
-  const decoded: any = jwtDecode(user.AuthToken);
+    const userInfo: userDetails = {
+      AuthToken: user.AuthToken,
+      UserName: decoded.unique_name || "",
+      UserId: Number(decoded.sub),
+      UserType: decoded.userType || "",
+      FullName: decoded.fullName || decoded.unique_name,
+      CompanyId: Number(decoded.companyId) || 0
+    };
 
-  const userInfo: userDetails = {
-    AuthToken: user.AuthToken,
-    UserName: decoded.unique_name || "",
-    UserId: Number(decoded.sub),
-    UserType: decoded.userType || "",
-    FullName: decoded.fullName || decoded.unique_name,
-    CompanyId: Number(decoded.companyId) || 0   // ✅ FIXED
-  };
+    localStorage.setItem("userDetails", JSON.stringify(userInfo));
+    localStorage.setItem("token", user.AuthToken);
 
-  localStorage.setItem("userDetails", JSON.stringify(userInfo));
-  localStorage.setItem("token", user.AuthToken);  // ✅ FIXED
-
-  this.usernameSubject.next(userInfo.FullName);
-}
+    this.usernameSubject.next(userInfo.FullName);
+  }
 
 
 
@@ -105,16 +106,16 @@ export class AuthenticationService {
 
 
   getUserInfoFromToken(token: string) {
-  const decoded: any = jwtDecode(token);
+    const decoded: any = jwtDecode(token);
 
-  return {
-    UserId: Number(decoded.sub),
-    UserName: decoded.unique_name,
-    FullName: decoded.fullName || decoded.unique_name,
-    UserType: decoded.userType,
-    CompanyId: Number(decoded.companyId)
-  };
-}
+    return {
+      UserId: Number(decoded.sub),
+      UserName: decoded.unique_name,
+      FullName: decoded.fullName || decoded.unique_name,
+      UserType: decoded.userType,
+      CompanyId: Number(decoded.companyId)
+    };
+  }
 
 
 
