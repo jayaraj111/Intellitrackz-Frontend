@@ -7,6 +7,7 @@ import { RoutesListComponent } from './routes-list/routes-list.component';
 import { PassengerAllocationListComponent } from './passenger-allocation-list/passenger-allocation-list.component';
 import { RouteStopMappingComponent } from './route-stop-mapping/route-stop-mapping.component';
 import { RouteStopMappingListComponent } from './route-stop-mapping-list/route-stop-mapping-list.component';
+import { PassengerAllocationBoardComponent } from './passenger-allocation-board/passenger-allocation-board.component';
 
 
 export const MasterPagesRoutes: Routes = [
@@ -35,7 +36,7 @@ export const MasterPagesRoutes: Routes = [
        },
         {
          path: 'passenger-allocation',
-         component: PassengerAllocationListComponent,
+         component: PassengerAllocationBoardComponent, //PassengerAllocationListComponent
        },
         {
          path: 'route-stop-mapping',

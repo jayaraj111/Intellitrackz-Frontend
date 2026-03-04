@@ -1,0 +1,61 @@
+<mat-card class="cardWithShadow m-t-6">
+    <mat-card-content>
+       
+        <div class="overlay" *ngIf="showSpinner">
+            <div class="center">
+                <mat-spinner class="custom-spinner" diameter="200" strokeWidth="10" *ngIf="showSpinner" color="primary">
+                </mat-spinner>
+            </div>
+        </div>
+
+
+        <div class="d-flex justify-content-between align-items-center m-b-24">
+             <mat-card-title class="m-10">Passenger Allocation</mat-card-title>
+            <button mat-flat-button class="btn-teal" [disabled]="selectedRouteId.invalid" (click)="save()">
+                Save Allocation
+            </button>
+            
+        </div>
+
+        <div class="row m-b-24">
+            <div class="col-lg-6 col-md-12">
+                <mat-label class="f-w-500 m-b-8 d-block" style="color: gray;">Route</mat-label>
+                <mat-form-field appearance="outline" class="w-100 theme-select">
+                    <input matInput placeholder="Search and select route" [matAutocomplete]="autoRoute"
+                        [value]="getRouteNameById(selectedRouteId.value)" (input)="onRouteSearch($event)" />
+
+                    <mat-autocomplete #autoRoute="matAutocomplete"
+                        (optionSelected)="onRouteSelected($event.option.value)">
+                        <mat-option *ngFor="let r of filteredRoutes" [value]="r.routeId">
+                            {{ r.routeName }}
+                        </mat-option>
+                    </mat-autocomplete>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="board-wrapper" cdkDropListGroup>
+            <div class="column-container" *ngFor="let stop of stopColumns">
+                <div class="column-header">
+                    <span class="f-w-700 f-s-13 text-uppercase text-muted">{{ stop.stopName }}</span>
+                    <span class="badge-count">{{ stop.passengers.length }}</span>
+                </div>
+
+                <div class="drop-list-area" cdkDropList [cdkDropListData]="stop.passengers"
+                    (cdkDropListDropped)="drop($event)">
+
+                    <div class="passenger-card" *ngFor="let p of stop.passengers" cdkDrag>
+                        <div class="d-flex flex-column">
+                            <span class="f-w-600 f-s-14">{{ p.fullName }}</span>
+                        </div>
+                    </div>
+
+                    <div *ngIf="stop.passengers.length === 0" class="empty-placeholder">
+                        No passengers here
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </mat-card-content>
+</mat-card>

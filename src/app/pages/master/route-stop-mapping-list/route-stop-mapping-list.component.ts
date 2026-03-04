@@ -65,8 +65,8 @@ export class RouteStopMappingListComponent {
   openAddNewRouteStop(): void {
     const dialogRef = this.dialog.open(RouteStopMappingComponent, {
       data: null,
-      width: '950px',
-      height:'770px'
+      width: '1000px',
+      height:'600px'
     });
     dialogRef.afterClosed().subscribe(result => {
       this.getAllRouteStop();
@@ -76,8 +76,8 @@ export class RouteStopMappingListComponent {
   EditRouteStop(id: number): void {
     const dialogRef = this.dialog.open(RouteStopMappingComponent, {
       data: id,
-      width: '950px',
-      height:'770px'
+      width: '1000px',
+      height:'600px'
     });
     dialogRef.afterClosed().subscribe(result => {
       this.getAllRouteStop();
