@@ -143,7 +143,9 @@ export class TripScheduleListComponent implements OnInit {
             'Trips generated successfully',
             'Close',
           );
+          this.loadSchedules();
         }
+        
       });
   }
 

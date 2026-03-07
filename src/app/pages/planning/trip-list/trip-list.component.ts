@@ -58,59 +58,59 @@ export class TripListComponent implements OnInit, AfterViewInit {
 
   ngAfterViewInit() {
 
-  this.dataSource.paginator = this.paginator;
-  this.dataSource.sort = this.sort;
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
 
-  this.map = L.map('map').setView(
-    [10.5276, 76.2144], 13
-  );
+    this.map = L.map('map').setView(
+      [10.5276, 76.2144], 13
+    );
 
-  L.tileLayer(
-    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
-  ).addTo(this.map);
+    L.tileLayer(
+      'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
+    ).addTo(this.map);
 
-}
+  }
 
-//  openDialogForMapView(id?: number) {
-//     const dialogRef = this.dialog.open(MapViewComponent, {
-//       width: '900px',
-//       data: id ?? null
-//     });
+  //  openDialogForMapView(id?: number) {
+  //     const dialogRef = this.dialog.open(MapViewComponent, {
+  //       width: '900px',
+  //       data: id ?? null
+  //     });
 
-//     dialogRef.afterClosed().subscribe(result => {
-//       this.loadTrips();
-//     });
-//   }
+  //     dialogRef.afterClosed().subscribe(result => {
+  //       this.loadTrips();
+  //     });
+  //   }
 
-openDialogForMapView(id: number) {
-  this.dialog.open(MapViewComponent, {
-    width: '900px',
-    data: id 
-  });
-}
+  openDialogForMapView(id: number) {
+    this.dialog.open(MapViewComponent, {
+      width: '900px',
+      data: id
+    });
+  }
 
 
 
   loadTripPath(id: number) {
 
-  this.tripService.getTripPath(id)
-    .subscribe((points) => {
+    this.tripService.getTripPath(id)
+      .subscribe((points) => {
 
-      const latlngs: L.LatLngTuple[] =
-        points.map(p => [
-          Number(p.latitude),
-          Number(p.longitude)
-        ]);
+        const latlngs: L.LatLngTuple[] =
+          points.map(p => [
+            Number(p.latitude),
+            Number(p.longitude)
+          ]);
 
-      if (!latlngs.length) return;
+        if (!latlngs.length) return;
 
-      const polyline =
-        L.polyline(latlngs, { weight: 5 })
-          .addTo(this.map);
+        const polyline =
+          L.polyline(latlngs, { weight: 5 })
+            .addTo(this.map);
 
-      this.map.fitBounds(polyline.getBounds());
-    });
-}
+        this.map.fitBounds(polyline.getBounds());
+      });
+  }
 
   loadTrips() {
     this.showSpinner = true;
